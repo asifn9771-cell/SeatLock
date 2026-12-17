@@ -4,7 +4,7 @@ const jwt=require('jsonwebtoken');
 
 async function registerUser(req,res){
 
-    const {username,email,password,role="user"}=req.body;
+    const {username,email,password}=req.body;
 
     const isUserAlreadyExists=await userModel.findOne({
         $or:[
@@ -25,8 +25,7 @@ async function registerUser(req,res){
     const user=await userModel.create({
         username,
         email,
-        password:hash,
-        role
+        password:hash
     })
 
     const token=jwt.sign({
@@ -35,7 +34,7 @@ async function registerUser(req,res){
     },process.env.JWT_SECRET)
 
     res.cookie("token",token)
-    
+
     res.status(201).json({
         message:"User created successfully",
         user:{

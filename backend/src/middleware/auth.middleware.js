@@ -2,7 +2,7 @@ const jwt=require('jsonwebtoken')
 
 async function authAdmin(req,res,next){
     
-    const token=req.cookie.token
+    const token=req.cookies.token
 
     if(!token){
 
@@ -43,10 +43,6 @@ async function authUser(req,res,next){
     try{
 
         const decoded=jwt.verify(token,process.env.JWT_SECRET)
-
-        if(decoded.role!=='user'){
-            return res.status(403).json({message: 'Unauthorized'})
-        }
 
         req.user=decoded;
 
