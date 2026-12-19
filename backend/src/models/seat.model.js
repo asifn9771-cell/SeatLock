@@ -11,6 +11,16 @@ const seatSchema=new mongoose.Schema({
         required:true,
         trim:true
     },
+    seatType:{
+        type:String,
+        enum:['standard','premium','recliner'],
+        default:'standard'
+    },
+    price:{
+        type:Number,
+        required:true,
+        min:0
+    },
     status:{
         type:String,
         enum:['available','locked','booked'],
